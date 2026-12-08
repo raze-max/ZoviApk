@@ -3,24 +3,31 @@ name: Сборка ZoviGram
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Скачать файлы репозитория
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+      - name: Установить Java
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - uses: gradle/actions/setup-gradle@v4
+      - name: Установить Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
       - name: Распаковать проект
-        run: unzip -q ZoviGram-Android-latest.zip -d source
+        run: unzip -q ZoviGram-Android-login-design.zip -d source
 
       - name: Установить Android SDK
         run: |
@@ -31,7 +38,8 @@ jobs:
         working-directory: source/ZoviGram-Android
         run: gradle --no-daemon :app:assembleDebug
 
-      - uses: actions/upload-artifact@v4
+      - name: Загрузить APK
+        uses: actions/upload-artifact@v4
         with:
           name: ZoviGram-debug
           path: source/ZoviGram-Android/app/build/outputs/apk/debug/app-debug.apk
