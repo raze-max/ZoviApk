@@ -29,6 +29,10 @@ jobs:
       - name: Распаковать проект
         run: unzip -q ZoviGram-Android-login-design.zip -d source
 
+      - name: Исправить имя переменной
+        run: |
+          sed -i 's/addOnSuccessListener(profile->{String n=profile.getString("nick");/addOnSuccessListener(userDoc->{String n=userDoc.getString("nick");/' source/ZoviGram-Android/app/src/main/java/ru/zovigram/app/MainActivity.java
+
       - name: Установить Android SDK
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
